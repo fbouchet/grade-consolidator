@@ -52,16 +52,12 @@ Re-running on a settled config produces zero prompts.
 git clone https://github.com/fbouchet/grade-consolidator.git
 cd grade-consolidator
 
-python -m venv .venv
-source .venv/bin/activate  # Linux/macOS
-# .venv\Scripts\activate   # Windows
-
-pip install .
-# Or, for development (editable + test/lint tools):
-make dev   # equivalent to: pip install -e ".[dev]"
+uv sync   # environment from uv.lock, in .venv (with the test and lint tools)
 ```
 
-Requires Python 3.10+.
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.10+ (uv installs one if
+needed). To install only the `consolidate-grades` command, outside the repo:
+`uv tool install .` (`pip install .` works too).
 
 ## Quick start
 
@@ -102,14 +98,10 @@ template.
 ### 2. Run
 
 ```bash
-consolidate-grades config.yaml
+uv run consolidate-grades config.yaml
 ```
 
-Or without installing:
-
-```bash
-python -m consolidate_grades.consolidate config.yaml
-```
+(or just `consolidate-grades config.yaml` if installed with `uv tool install`).
 
 ### 3. Check the summary
 
@@ -227,7 +219,7 @@ choice in the YAML.
 ## Development
 
 ```bash
-make dev       # install in editable mode with dev deps
+make dev       # uv sync: the environment, with dev deps
 make test      # run pytest (151 tests)
 make lint      # run ruff check
 make format    # ruff format + auto-fix

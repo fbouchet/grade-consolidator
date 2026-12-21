@@ -20,8 +20,8 @@ Single-module architecture — everything is in `consolidate.py`. This is intent
 ## Commands
 
 ```bash
-make dev          # Install in editable mode with dev deps
-make test         # Run pytest (equivalent to: pytest -v)
+make dev          # uv sync (environment from uv.lock, dev group included)
+make test         # Run pytest (equivalent to: uv run pytest -v)
 make lint         # Run ruff check
 make format       # Run ruff format + ruff check --fix
 ```
@@ -37,7 +37,7 @@ make format       # Run ruff format + ruff check --fix
 
 ## CI
 
-GitHub Actions runs on push/PR to main. Matrix: Python 3.10–3.13. Steps: install, ruff check, ruff format --check, pytest. Workflow file: `.github/workflows/ci.yml`.
+GitHub Actions runs on push/PR to main. Matrix: Python 3.10–3.14. Steps: uv sync --locked, ruff check, ruff format --check, pytest. Workflow file: `.github/workflows/ci.yml`.
 
 ## Testing conventions
 
