@@ -40,7 +40,10 @@ Thumbs.db
 # Project-specific
 grades_consolidated.csv
 
-# Exam configs and grades are data (kept in ~/Nextcloud/data, see the manifest in dotfiles)
+# Exam configs and grades are data: all under data/ (raw/, interim/, processed/), a link
+# to ~/Nextcloud/data (see the manifest in dotfiles). The other rules keep a config or
+# grade file created elsewhere out of git (configs hold student names).
+/data
 /config_*.yaml
 !/config_example.yaml
 *.csv
