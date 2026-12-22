@@ -55,7 +55,7 @@ cd grade-consolidator
 uv sync   # environment from uv.lock, in .venv (with the test and lint tools)
 ```
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.10+ (uv installs one if
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+ (uv installs one if
 needed). To install only the `consolidate-grades` command, outside the repo:
 `uv tool install .` (`pip install .` works too).
 

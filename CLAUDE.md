@@ -37,7 +37,7 @@ make format       # Run ruff format + ruff check --fix
 
 ## CI
 
-GitHub Actions runs on push/PR to main. Matrix: Python 3.10–3.14. Steps: uv sync --locked, ruff check, ruff format --check, pytest. Workflow file: `.github/workflows/ci.yml`.
+GitHub Actions runs on push/PR to main. Matrix: Python 3.11–3.14. Steps: uv sync --locked, ruff check, ruff format --check, pytest. Workflow file: `.github/workflows/ci.yml`.
 
 ## Testing conventions
 
@@ -47,7 +47,7 @@ GitHub Actions runs on push/PR to main. Matrix: Python 3.10–3.14. Steps: uv sy
 
 ## Linting
 
-Ruff is configured in `pyproject.toml`. Target is Python 3.10+. Key rules: E, W, F, I, N, UP, B, SIM, RUF. Line length 88. Run `make lint` before committing.
+Ruff is configured in `pyproject.toml`. Target is Python 3.11+. Key rules: E, W, F, I, N, UP, B, SIM, RUF. Line length 88. Run `make lint` before committing.
 
 ## Common tasks
 
